@@ -183,4 +183,21 @@ async function updateStatus(req, res, next) {
   }
 }
 
-module.exports = { bookParcel, getMyParcels, cancelParcel, updateStatus };
+// ── GET /api/v1/parcels/all ───────────────────────────────────────────────────
+// Agent only. Returns every parcel in the system, newest first.
+// Populates customer name/email and origin hub name/city for display.
+async function getAllParcels(req, res, next) {
+  try {
+    const parcels = await Parcel
+      .find()
+      .populate('customerId',  'name email')
+      .populate('originHubId', 'name city')
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json(parcels);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { bookParcel, getMyParcels, cancelParcel, updateStatus, getAllParcels };

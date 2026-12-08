@@ -23,6 +23,9 @@ router.post(
 // Must be declared before /:id
 router.get('/my', authGuard, authorize('customer'), parcelController.getMyParcels);
 
+// GET /api/v1/parcels/all – agent only, returns every parcel
+router.get('/all', authGuard, authorize('agent'), parcelController.getAllParcels);
+
 // PATCH /api/v1/parcels/:id/cancel – authenticated user (ownership checked in controller)
 router.patch('/:id/cancel', authGuard, parcelController.cancelParcel);
 

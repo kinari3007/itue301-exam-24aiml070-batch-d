@@ -68,3 +68,14 @@ export function cancelParcel(parcelId, token) {
     method: 'PATCH',
   }, token);
 }
+
+export function fetchAllParcels(token) {
+  return request('/api/v1/parcels/all', {}, token);
+}
+
+export function updateParcelStatus(parcelId, status, token) {
+  return request(`/api/v1/parcels/${parcelId}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  }, token);
+}

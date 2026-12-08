@@ -1,7 +1,7 @@
 /* AgentPanel.css */
 .agent-panel {
   padding: 32px 24px;
-  max-width: 760px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -15,39 +15,171 @@
 .agent-subtitle {
   color: #64748b;
   font-size: 0.95rem;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
 }
 
-.agent-section {
+/* ── Loading / empty / error states ── */
+.agent-loading {
+  text-align: center;
+  padding: 48px;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.agent-fetch-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+}
+
+.agent-empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 48px;
+  font-size: 1rem;
+}
+
+/* ── Parcel list ── */
+.agent-parcel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Individual parcel card ── */
+.agent-parcel-card {
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 24px;
+  padding: 18px 20px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.agent-section h2 {
-  font-size: 1.1rem;
+/* ── Card header ── */
+.apc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.apc-tracking {
+  font-family: monospace;
+  font-size: 0.9rem;
   font-weight: 600;
   color: #334155;
-  margin: 0 0 12px;
+  margin-right: auto;
 }
 
-.placeholder-note {
-  color: #64748b;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 6px;
-  padding: 14px 16px;
+/* ── Status pills (reused from ParcelCard) ── */
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.placeholder-note code {
-  background: #e2e8f0;
-  padding: 2px 6px;
+.status-blue   { background: #dbeafe; color: #1d4ed8; }
+.status-orange { background: #ffedd5; color: #c2410c; }
+.status-purple { background: #ede9fe; color: #7c3aed; }
+.status-green  { background: #dcfce7; color: #15803d; }
+.status-grey   { background: #f1f5f9; color: #64748b; }
+
+/* ── EXPRESS badge ── */
+.badge-express {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
   border-radius: 4px;
-  font-family: monospace;
+  background: #fef08a;
+  color: #854d0e;
+  letter-spacing: 0.06em;
+}
+
+/* ── Details grid ── */
+.apc-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px 16px;
+}
+
+.apc-details > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.apc-label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.apc-value {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* ── Action row ── */
+.apc-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+.btn-advance {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-advance:hover:not(:disabled) {
+  background: #4f46e5;
+}
+
+.btn-advance:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.apc-success {
   font-size: 0.85rem;
-  color: #475569;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.apc-error {
+  font-size: 0.85rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+/* ── Terminal states ── */
+.apc-terminal {
+  font-size: 0.875rem;
+  color: #64748b;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
 }
