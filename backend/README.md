@@ -18,7 +18,7 @@ Copy `.env.example` to `.env` and set values:
 
 ```
 PORT=5000
-JWT_SECRET=your_secret_here
+JWT_SECRET=swiftparcel_jwt_secret_itue301_exam_2024
 ```
 
 ## Default test accounts (seeded at startup)

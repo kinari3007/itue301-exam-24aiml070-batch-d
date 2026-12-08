@@ -1,34 +1,53 @@
 // controllers/hubController.js
-// GET  /api/v1/hubs        – public, returns all hubs
-// PATCH /api/v1/hubs/:id   – agent only, toggles isOperational
+// GET  /api/v1/hubs      – public, returns all hubs from MongoDB
+// PATCH /api/v1/hubs/:id – agent only, toggles isOperational
 
-const store = require('../data/store');
+const Hub = require('../models/Hub');
 
 // ── GET /api/v1/hubs ──────────────────────────────────────────────────────────
-function getHubs(req, res) {
-  return res.status(200).json(store.hubs);
+async function getHubs(req, res, next) {
+  try {
+    const hubs = await Hub.find();
+    return res.status(200).json(hubs);
+  } catch (err) {
+    next(err);
+  }
 }
 
 // ── PATCH /api/v1/hubs/:id ────────────────────────────────────────────────────
-// Toggles the isOperational flag on the specified hub.
-function updateHub(req, res) {
-  const hub = store.hubs.find((h) => h._id === req.params.id);
+// :id may be a MongoDB ObjectId OR a slugId string.
+// We try ObjectId first; if it looks like a slug, we fall back to slugId lookup.
+async function updateHub(req, res, next) {
+  try {
+    const { id } = req.params;
 
-  if (!hub) {
-    return res.status(404).json({
-      success: false,
-      message: `Hub not found: ${req.params.id}`,
+    // Try to find by MongoDB _id first; fall back to slugId
+    let hub = null;
+    if (id.match(/^[a-f\d]{24}$/i)) {
+      hub = await Hub.findById(id);
+    }
+    if (!hub) {
+      hub = await Hub.findOne({ slugId: id });
+    }
+
+    if (!hub) {
+      return res.status(404).json({
+        success: false,
+        message: `Hub not found: ${id}`,
+      });
+    }
+
+    hub.isOperational = !hub.isOperational;
+    await hub.save();
+
+    return res.status(200).json({
+      success: true,
+      message: `Hub "${hub.name}" is now ${hub.isOperational ? 'operational' : 'non-operational'}.`,
+      hub,
     });
+  } catch (err) {
+    next(err);
   }
-
-  // Toggle operational status
-  hub.isOperational = !hub.isOperational;
-
-  return res.status(200).json({
-    success: true,
-    message: `Hub "${hub.name}" is now ${hub.isOperational ? 'operational' : 'non-operational'}.`,
-    hub,
-  });
 }
 
 module.exports = { getHubs, updateHub };
