@@ -1,0 +1,101 @@
+/* ParcelCard.css */
+.parcel-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Header ── */
+.parcel-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tracking-id {
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin-right: auto;
+}
+
+/* ── Status pill colours ── */
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-blue   { background: #dbeafe; color: #1d4ed8; }
+.status-orange { background: #ffedd5; color: #c2410c; }
+.status-purple { background: #ede9fe; color: #7c3aed; }
+.status-green  { background: #dcfce7; color: #15803d; }
+.status-grey   { background: #f1f5f9; color: #64748b; }
+
+/* ── EXPRESS badge ── */
+.badge-express {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #fef08a;
+  color: #854d0e;
+  letter-spacing: 0.06em;
+}
+
+/* ── Body details ── */
+.parcel-card-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.parcel-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-size: 0.95rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* ── Footer ── */
+.parcel-card-footer {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 10px;
+}
+
+.btn-cancel {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #fecaca;
+}
